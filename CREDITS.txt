@@ -1,0 +1,4 @@
+Exercise illustrations:
+- ex-*.svg: Everkinetic (https://github.com/everkinetic/data), CC BY-SA 4.0, unmodified (shown with colours inverted).
+- ex-wg-*.svg: Workout Guide by Bryl Lim (https://github.com/bryllim/workout-guide), based on Everkinetic, CC BY-SA 4.0, unmodified.
+License: https://creativecommons.org/licenses/by-sa/4.0/
