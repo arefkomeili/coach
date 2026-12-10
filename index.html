@@ -76,15 +76,23 @@ button{cursor:pointer}
 .man .pr{fill:none;stroke:var(--mut);stroke-width:4;stroke-linecap:round}
 .figbox{background:var(--bg);border-radius:14px;padding:6px}
 .ani{position:relative;aspect-ratio:1;background:#000;border-radius:10px;overflow:hidden}
-.ani img.ek{filter:invert(1)}
+.ani img.ek{filter:invert(1);background:#fff}
 .stk{display:grid;place-items:center}.stk .man{width:96%}.stk .man .near{stroke:#f2f2f2}.stk .man .far{stroke:#f2f2f2;opacity:.4}.stk .man .hd{fill:#000;stroke:#f2f2f2}.stk .man .gr{stroke:#555}.stk .man .pr{stroke:#888}
 .ani img{position:absolute;inset:4%;width:92%;height:92%;object-fit:contain}
 .ani img{background:#000}
-.ani:not(.one) img:first-child{animation:f1 2.6s infinite}
-.ani img+img{animation:f2 2.6s infinite}
-@keyframes f1{0%,49.9%{opacity:1}50%,100%{opacity:0}}
-@keyframes f2{0%,49.9%{opacity:0}50%,100%{opacity:1}}
-@media (prefers-reduced-motion:reduce){.ani:not(.one){aspect-ratio:2/1}.ani img{width:46%}.ani img+img{opacity:1;left:50%}.ani img:first-child{opacity:1}}
+.ani img{opacity:0}.ani img.on{opacity:1}
+.wc{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:6px 0}.wc:last-child{border:0}
+.wc .th{flex:none;width:64px;border:0;padding:0;background:none;border-radius:10px;overflow:hidden}
+.wc .th .ani{border-radius:10px}.wc .th .noimg{width:64px;height:64px;border-radius:10px;background:var(--bg);display:grid;place-items:center;font-size:24px;color:var(--mut)}
+.wc .tx2{flex:1;border:0;background:none;text-align:start;padding:4px 0;min-height:44px}
+.wc .tx2 b{display:block;font-size:15px}.wc .tx2 span{font-size:13px;color:var(--mut)}
+.wc .chk{width:auto;border:0;min-height:44px;padding:0}
+.wc.on .tx2 b{color:var(--mut);text-decoration:line-through}
+.kg{display:grid;place-items:center;margin:16px auto;width:220px;height:220px;position:relative}
+.kg i{position:absolute;inset:0;border-radius:50%;background:var(--acc);opacity:.18;transition:transform 5s linear}
+.kg i+i{inset:22%;opacity:1;background:var(--acc);transition:transform 5s linear}
+.kg.sq i{transform:scale(.62)}
+.kg b{position:relative;color:#fff;font-size:22px;font-weight:900;text-align:center;line-height:1.3}
 </style>
 
 <main class="wrap">
@@ -105,6 +113,8 @@ button{cursor:pointer}
   .lib b{display:block;font-size:15px;margin-top:4px}.lib span{font-size:12px;color:var(--mut)}</style>
   <h2 class="sec">تمرین A</h2><div class="lib" id="lib-A"></div>
   <h2 class="sec">تمرین B</h2><div class="lib" id="lib-B"></div>
+  <h2 class="sec">گرم کردن (قبل از تمرین)</h2><div class="lib" id="lib-W"></div>
+  <h2 class="sec">سرد کردن (بعد از تمرین)</h2><div class="lib" id="lib-C"></div>
   <p class="muted" id="credit-moves" style="font-size:12px;direction:ltr;text-align:center;margin:12px 0 0">Exercise illustrations: <a href="https://github.com/bryllim/workout-guide" target="_blank" rel="noopener" style="color:inherit">Workout Guide</a> (Bryl Lim) and <a href="https://github.com/everkinetic/data" target="_blank" rel="noopener" style="color:inherit">Everkinetic</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener" style="color:inherit">CC BY-SA 4.0</a></p>
   <h2 class="sec">تمرین کگل (هر روز)</h2>
   <div class="card">
@@ -114,6 +124,7 @@ button{cursor:pointer}
       <li>آن را ۵ ثانیه سفت کن، ۵ ثانیه شل کن. شکم، باسن و ران‌ها شل بمانند و نفس را حبس نکن.</li>
       <li>۱۰ تکرار، روزی ۳ نوبت. نشسته پشت میز هم می‌شود.</li>
     </ol>
+    <button class="btn pri full" data-act="kegel" style="margin-top:12px">شروع تمرین هدایت‌شده با تایمر</button>
   </div>
 </section>
 
@@ -252,8 +263,10 @@ birddog:{n:'برد داگ',en:'bird dog exercise',m:'کمر، شکم، تعاد�
 };
 const IMG={"squat": ["wg/goblet-squat-3", "wg/goblet-squat-1", ""], "row1": ["wg/one-arm-dumbbell-row-3", "wg/one-arm-dumbbell-row-1", "در تصویر دست روی نیمکت است؛ تو از مبل یا صندلی محکم استفاده کن."], "rdl": ["wg/dumbbell-romanian-deadlift-3", "wg/dumbbell-romanian-deadlift-1", ""], "press": ["wg/standing-dumbbell-press-3", "wg/standing-dumbbell-press-1", ""], "plank": ["wg/plank-1", null, ""], "lunge": ["0129-relaxation", "0129-tension", ""], "pushup": ["0077-tension", "0077-relaxation", ""], "brow": ["wg/dumbbell-bent-over-row-3", "wg/dumbbell-bent-over-row-1", ""], "bridge": ["wg/dumbbell-glute-bridge-3", "wg/dumbbell-glute-bridge-1", ""], "curl": ["0224-relaxation", "0224-tension", ""], "ohext": ["0198-tension", "0198-relaxation", ""], "birddog": ["wg/bird-dog-1", "wg/bird-dog-3", "دست و پای مخالف را یکی در میان عوض کن."]};
 const PLANS={A:['squat','fpress','row1','rdl','press','plank'],B:['lunge','pushup','brow','bridge','curl','ohext','birddog']};
-const WARM=['۲ دقیقه درجا زدن یا جامپینگ جک','۱۰ چرخش بازو جلو و ۱۰ عقب','۱۰ چرخش لگن هر طرف','۱۰ اسکات بدون وزنه','۸ بار خم شدن از لگن، بدون وزنه (مثل ددلیفت)','یک ست سبک از حرکت اول'];
-const COOL=['کشش پشت ران: ۳۰ ثانیه هر پا','کشش جلوی ران ایستاده: ۳۰ ثانیه هر پا','کشش سینه در چارچوب در: ۳۰ ثانیه','حالت کودک (نشسته روی پاشنه، دست‌ها جلو): ۴۵ ثانیه','کشش باسن خوابیده (پا روی زانوی مقابل): ۳۰ ثانیه هر طرف'];
+const WU=[{"id": "jack", "n": "جامپینگ جک", "d": "۱ دقیقه", "sec": 60, "f": ["wg/jumping-jack-3", "wg/jumping-jack-2", "wg/jumping-jack-1", "wg/jumping-jack-2"], "k": 1, "s": ["صاف بایست، دست‌ها کنار بدن.", "با یک پرش کوچک پاها را باز کن و هم‌زمان دست‌ها را بالای سر ببر.", "با پرش بعدی به حالت اول برگرد.", "ریتم یکنواخت؛ نرم روی پنجه‌ی پا فرود بیا."], "t": "اگر زانویت اذیت می‌شود یا نمی‌خواهی صدا کنی، بدون پرش انجام بده: یک پا را کنار بگذار و دست‌ها را بالا ببر، بعد پای دیگر."}, {"id": "arms", "n": "چرخش بازو", "d": "۱۰ جلو + ۱۰ عقب", "sec": 30, "f": ["wg/arm-circles-2", "wg/arm-circles-1", "wg/arm-circles-3", "wg/arm-circles-1"], "k": 1, "s": ["بایست و دست‌ها را صاف به طرفین باز کن.", "دایره‌های کوچک بزن و کم‌کم بزرگشان کن.", "۱۰ دور رو به جلو، بعد ۱۰ دور رو به عقب."], "t": "شانه‌ها را بالا نده و گردن را شل نگه دار."}, {"id": "legsw", "n": "تاب دادن پا", "d": "۱۰ بار هر پا", "sec": 40, "f": ["wg/leg-swings-stretch-2", "wg/leg-swings-stretch-1", "wg/leg-swings-stretch-2", "wg/leg-swings-stretch-3"], "k": 1, "s": ["کنار دیوار یا پشتی صندلی بایست و با یک دست آن را بگیر.", "پای دور از دیوار را آرام جلو و عقب تاب بده.", "دامنه را کم‌کم بیشتر کن؛ کمر صاف بماند.", "۱۰ بار، بعد پای دیگر."], "t": "در تصویر میله است؛ دیوار یا پشتی صندلی همان کار را می‌کند."}, {"id": "bwsq", "n": "اسکات بدون وزنه", "d": "۱۰ تکرار", "sec": 40, "f": ["wg/bodyweight-squat-3", "wg/bodyweight-squat-2", "wg/bodyweight-squat-1", "wg/bodyweight-squat-2"], "k": 1, "s": ["پاها کمی بازتر از عرض شانه، دست‌ها جلو.", "باسن را عقب و پایین ببر تا جایی که راحتی.", "با فشار پاشنه بلند شو."], "t": "همان اسکات گابلت است، بدون وزنه؛ برای تمرین فرم درست عالی است."}, {"id": "catcow", "n": "گربه و گاو", "d": "۸ بار", "sec": 40, "f": ["wg/cat-cow-stretch-1", "wg/cat-cow-stretch-3"], "k": 2, "s": ["چهار دست و پا: دست‌ها زیر شانه، زانوها زیر لگن.", "با بازدم، کمر را مثل گربه بالا گرد کن و چانه را پایین بیاور.", "با دم، شکم را پایین بده و سر را آرام بالا بیاور.", "آرام و همراه با نفس، ۸ بار."], "t": "برای کسی که ساعت‌ها پشت میز می‌نشیند، یکی از بهترین حرکت‌ها برای کمر است."}, {"id": "light", "n": "یک ست سبک از حرکت اول", "d": "با نصف وزنه", "sec": 0, "f": null, "k": 1, "s": ["حرکت اول تمرین امروز را با نصف وزنه و ۱۰ تکرار بزن.", "هدف فقط گرم شدن مفاصل است، نه خسته شدن."], "t": ""}];
+const WARM=WU.map(x=>x.n);
+const CD=[{"id": "ham", "n": "کشش پشت ران", "d": "۳۰ ثانیه هر پا", "sec": 30, "f": ["wg/hamstring-stretch-3", "wg/hamstring-stretch-1"], "k": 3, "s": ["پاشنه‌ی یک پا را روی لبه‌ی مبل یا صندلی بگذار، زانو صاف.", "از لگن خم شو و سینه را به سمت پا ببر؛ کمر صاف بماند.", "وقتی کشش ملایم حس کردی، ۳۰ ثانیه نگه دار و عادی نفس بکش.", "بعد پای دیگر."], "t": "کشش نباید درد داشته باشد؛ فقط کشیدگی ملایم. در تصویر میله است؛ مبل یا صندلی کافی است."}, {"id": "quad", "n": "کشش جلوی ران", "d": "۳۰ ثانیه هر پا", "sec": 30, "f": ["wg/standing-quad-stretch-3", "wg/standing-quad-stretch-1"], "k": 3, "s": ["بایست؛ اگر لازم شد یک دست را به دیوار بگیر.", "مچ یک پا را بگیر و پاشنه را به سمت باسن بکش.", "زانوها کنار هم، لگن کمی جلو.", "۳۰ ثانیه، بعد پای دیگر."], "t": ""}, {"id": "chest", "n": "کشش سینه در چارچوب در", "d": "۳۰ ثانیه", "sec": 30, "f": ["wg/doorway-chest-stretch-2", "wg/doorway-chest-stretch-1"], "k": 3, "s": ["جلوی چارچوب در بایست؛ ساعدها دو طرف چارچوب، آرنج هم‌سطح شانه.", "یک قدم کوچک جلو برو تا کشش در سینه و جلوی شانه حس شود.", "۳۰ ثانیه نگه دار."], "t": "برای قوز ناشی از پشت میز نشستن عالی است."}, {"id": "hipf", "n": "کشش جلوی لگن", "d": "۳۰ ثانیه هر طرف", "sec": 30, "f": ["wg/kneeling-hip-flexor-stretch-2", "wg/kneeling-hip-flexor-stretch-1"], "k": 3, "s": ["یک زانو روی مت و پای دیگر جلو، مثل لانج.", "باسن را سفت کن و لگن را آرام جلو بده.", "کشش در جلوی ران و لگنِ پای عقب حس می‌شود. ۳۰ ثانیه، بعد طرف دیگر."], "t": "نشستن طولانی این عضله را کوتاه می‌کند و یکی از دلایل کمردرد است؛ این کشش برای تو خیلی مهم است."}, {"id": "child", "n": "حالت کودک", "d": "۴۵ ثانیه", "sec": 45, "f": ["wg/childs-pose-3", "wg/childs-pose-1"], "k": 3, "s": ["روی زانو بنشین، باسن روی پاشنه‌ها.", "دست‌ها را جلو بکش و پیشانی را روی مت بگذار.", "آرام و عمیق نفس بکش و بگذار کمر شل شود."], "t": ""}, {"id": "shoul", "n": "کشش شانه", "d": "۳۰ ثانیه هر دست", "sec": 30, "f": ["wg/cross-body-shoulder-stretch-3", "wg/cross-body-shoulder-stretch-1"], "k": 3, "s": ["یک دست را صاف جلوی سینه به سمت مقابل ببر.", "با دست دیگر بالای آرنج را بگیر و آرام به سینه نزدیک کن.", "۳۰ ثانیه، بعد دست دیگر."], "t": ""}];
+const COOL=CD.map(x=>x.n);
 const HAB=['در هر وعده پروتئین خوردم','۸۰۰۰ قدم راه رفتم','۸ لیوان آب خوردم','کگل: ۳ نوبت ۱۰تایی','نوشابه و آبمیوه نخوردم','۷ ساعت خوابیدم'];
 const MEALS={'صبحانه':['۳ تخم‌مرغ (آب‌پز یا نیمرو با روغن کم) + یک کف دست نان سنگک یا بربری + خیار و گوجه','یک کاسه جو دوسر با یک لیوان شیر + یک موز کوچک + ۲ تخم‌مرغ آب‌پز','نان و پنیر (یک قوطی کبریت پنیر) + ۲ تخم‌مرغ + ۳ گردو + سبزی'],
 'ناهار':['۱۵۰ تا ۲۰۰ گرم مرغ کبابی یا تابه‌ای + ۵ قاشق برنج + سالاد بزرگ','خورش قیمه، قورمه یا کرفس با گوشت بیشتر و نصف همیشه برنج + سالاد شیرازی','۲ سیخ جوجه یا کوبیده با گوجه‌ی کبابی + نصف نان یا ۵ قاشق برنج + ماست'],
@@ -293,6 +306,65 @@ async function initDb(){
   }catch(e){}
 }
 
+/* ---------- cloud sync (private GitHub repo) ---------- */
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const b64enc=str=>{const b=new TextEncoder().encode(str);let o='';for(let i=0;i<b.length;i+=8192)o+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(o)};
+const b64dec=c=>{const bin=atob(c.replace(/\s/g,''));const b=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)b[i]=bin.charCodeAt(i);return new TextDecoder().decode(b)};
+function mergeIn(R){
+  if(!R||!Array.isArray(R.sessions))return;
+  const ks=new Set(S.sessions.map(x=>x.k));for(const x of R.sessions)if(x&&x.k&&!ks.has(x.k))S.sessions.push(x);
+  for(const x of R.body||[]){const j=S.body.findIndex(y=>y.k===x.k);if(j<0)S.body.push(x);else if((x.u||0)>(S.body[j].u||0))S.body[j]=x}
+  S.habitsU=S.habitsU||{};const RU=R.habitsU||{};
+  for(const [d,v] of Object.entries(R.habits||{})){if(!S.habits[d]||(RU[d]||0)>(S.habitsU[d]||0)){S.habits[d]=v;S.habitsU[d]=RU[d]||0}}
+  if(R.cfg&&(R.cfg.u||0)>(S.cfg.u||0))S.cfg=R.cfg;
+}
+let syncing=false;
+const ghCfg=()=>lsGet('gh')||{};
+function syncSt(m){const e=$('#sync-st');if(e)e.textContent=m}
+async function sync(manual){
+  const g=ghCfg();if(!g.repo||!g.token||syncing)return;
+  if(!navigator.onLine){if(manual)toast('اینترنت وصل نیست؛ بعداً همگام‌سازی کن');return}
+  syncing=true;syncSt('در حال همگام‌سازی…');
+  const url='https://api.github.com/repos/'+g.repo+'/contents/coach-data.json';
+  const H={Authorization:'Bearer '+g.token,Accept:'application/vnd.github+json'};
+  try{
+    let ok=false;
+    for(let tries=0;tries<3&&!ok;tries++){
+      let sha=null;const r=await fetch(url,{headers:H,cache:'no-store'});
+      if(r.status===200){const j=await r.json();sha=j.sha;try{mergeIn(JSON.parse(b64dec(j.content)).S)}catch(e){}}
+      else if(r.status!==404)throw r.status;
+      const body={message:'sync '+new Date().toLocaleString('en-GB'),content:b64enc(JSON.stringify({app:'coachHome',v:1,saved:Date.now(),S},null,1))};if(sha)body.sha=sha;
+      const p=await fetch(url,{method:'PUT',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify(body)});
+      if(p.ok)ok=true;else if(p.status!==409&&p.status!==422)throw p.status;
+    }
+    if(!ok)throw 409;
+    persist();lsSet('ghLast',Date.now());syncSt('');if(manual)toast('همگام‌سازی انجام شد');render();
+  }catch(e){
+    const m=e===401?'توکن نامعتبر است یا منقضی شده؛ دوباره وصل شو.':e===403?'توکن اجازه‌ی نوشتن در ریپو را ندارد (Contents: Read and write).':e===404?'ریپو پیدا نشد یا توکن به آن دسترسی ندارد.':(typeof e==='number'?'خطای گیت‌هاب ('+e+')':'اتصال برقرار نشد؛ بعداً دوباره امتحان کن.');
+    syncSt(m);if(manual)toast(m);
+  }finally{syncing=false}
+}
+const autoSync=()=>{const g=ghCfg();if(g.token&&g.auto!==false)sync(false)};
+function syncHTML(){
+  const g=ghCfg(),on=!!(g.repo&&g.token),last=lsGet('ghLast');
+  return `<div class="card" id="sync"><b>همگام‌سازی ابری</b>`+(on?
+   `<p style="margin:4px 0 8px;font-size:15px">وصل به ریپوی خصوصی <b dir="ltr">${esc(g.repo)}</b>. ${last?'آخرین همگام‌سازی: '+new Date(last).toLocaleString('fa-IR',{month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'}):'هنوز همگام‌سازی نشده.'}</p>
+    <div class="row"><button class="btn sm pri" data-act="sync">همگام‌سازی الان</button><button class="btn sm" data-act="gh-off">قطع اتصال این دستگاه</button></div>
+    <label class="row" style="margin-top:10px;font-size:14px"><input type="checkbox" id="gh-auto" ${g.auto!==false?'checked':''} style="width:20px;height:20px"> خودکار: هنگام باز کردن اپ، بعد از هر تمرین و بعد از ثبت وزن</label>`:
+   `<p style="margin:4px 0 8px;font-size:15px">داده‌ها در یک ریپوی <b>خصوصی</b> در گیت‌هاب خودت ذخیره می‌شوند. روی هر دستگاهی یک بار وصل شوی، همه‌چیز آنجا هم می‌آید. بقیه می‌توانند خود اپ را باز کنند، ولی به داده‌های تو دسترسی ندارند و نمی‌توانند تغییرشان بدهند.</p>
+    <label class="f" style="margin-bottom:8px"><input id="gh-repo" dir="ltr" value="arefkomeili/coach-data" aria-label="ریپو" style="font-size:15px;text-align:left"></label>
+    <label class="f" style="margin-bottom:8px"><input id="gh-tok" type="password" dir="ltr" autocomplete="off" placeholder="github_pat_…" aria-label="توکن" style="font-size:15px;text-align:left"></label>
+    <button class="btn pri full" data-act="gh-save">اتصال و همگام‌سازی</button>
+    <details style="margin-top:10px;padding:0;background:none"><summary>توکن را از کجا بیاورم؟</summary><ol class="rules" style="font-size:14px">
+     <li>در گیت‌هاب این صفحه را باز کن: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" dir="ltr">github.com/settings/personal-access-tokens/new</a></li>
+     <li>Token name: <b dir="ltr">coach-sync</b> · Expiration: یک سال یا بیشتر.</li>
+     <li>Repository access ← <b dir="ltr">Only select repositories</b> ← <b dir="ltr">coach-data</b>.</li>
+     <li>Permissions ← Repository permissions ← <b dir="ltr">Contents</b> ← <b dir="ltr">Read and write</b>.</li>
+     <li>Generate token را بزن، توکن را کپی کن و اینجا بچسبان. (فقط یک بار نشان داده می‌شود.)</li>
+     <li>روی هر دستگاه دیگر هم همین توکن را وارد کن، یا برای هر دستگاه یک توکن جدا بساز.</li></ol>
+     <p class="muted" style="font-size:13px">این توکن فقط به همان یک ریپو دسترسی دارد و فقط روی همین دستگاه ذخیره می‌شود. اگر گوشی گم شد، از همان صفحه‌ی گیت‌هاب حذفش کن.</p></details>`)+
+   `<p class="muted" id="sync-st" style="margin:6px 0 0"></p></div>`;
+}
 /* ---------- stick figure ---------- */
 function pose(p,ex){
   const L=(a,b,c,d,cl)=>`<line class="${cl}" x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`;
@@ -308,7 +380,9 @@ function pose(p,ex){
   if(ex.db==='one')o+=`<circle class="db" cx="${w1x}" cy="${w1y}" r="10"/>`;
   return o;
 }
-const fig=id=>{const m=IMG[id];if(!m)return `<div class="ani stk">${stick(id)}</div>`;const c=x=>x.startsWith('wg/')?'':' class="ek"';return `<div class="ani${m[1]?'':' one'}" role="img" aria-label="نمایش حرکت ${EX[id].n}"><img${c(m[0])} src="ex-${m[0].replace('/','-')}.svg" alt="" loading="lazy">${m[1]?`<img${c(m[1])} src="ex-${m[1].replace('/','-')}.svg" alt="" loading="lazy">`:''}</div>`};
+const IP=f=>'ex-'+f.replace('/','-')+'.svg';
+const aniHTML=(fr,k,label,ek)=>fr&&fr.length?`<div class="ani${fr.length>1?'':' one'}" data-k="${k||2}" role="img" aria-label="${label}">${fr.map((f,i)=>`<img${(ek&&!f.startsWith('wg/'))?' class="ek'+(i?'':' on')+'"':(i?'':' class="on"')} src="${IP(f)}" alt="" loading="lazy">`).join('')}</div>`:'';
+const fig=id=>{const m=IMG[id];if(!m)return `<div class="ani stk">${stick(id)}</div>`;return aniHTML(m.slice(0,2).filter(Boolean),2,'نمایش حرکت '+EX[id].n,true)};
 const stick=id=>`<svg class="man" viewBox="${EX[id].vb||'0 -16 210 214'}" data-ex="${id}" role="img" aria-label="نمایش حرکت ${EX[id].n}"></svg>`;
 const ease=t=>t<.5?2*t*t:1-((-2*t+2)**2)/2;
 const CREDIT=`<p class="muted" style="font-size:12px;margin:12px 0 0;direction:ltr;text-align:center">Exercise illustrations: <a href="https://github.com/bryllim/workout-guide" target="_blank" rel="noopener" style="color:inherit">Workout Guide</a> (Bryl Lim) and <a href="https://github.com/everkinetic/data" target="_blank" rel="noopener" style="color:inherit">Everkinetic</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener" style="color:inherit">CC BY-SA 4.0</a></p>`;
@@ -349,6 +423,40 @@ function newDraft(plan){
   draft={date:dk(new Date()),plan,start:Date.now(),warm:WARM.map(()=>false),cool:COOL.map(()=>false),sets};
   lsSet('draft',draft);
 }
+function wcList(L,state,act){return L.map((x,i)=>`<div class="wc ${state[i]?'on':''}"><button class="th" data-act="wcinfo" data-l="${act}" data-i="${i}" aria-label="آموزش ${x.n}">${x.f?aniHTML(x.f,x.k,x.n):'<span class="noimg">+</span>'}</button><button class="tx2" data-act="wcinfo" data-l="${act}" data-i="${i}"><b>${x.n}</b><span>${x.d} · آموزش</span></button><button class="chk ${state[i]?'on':''}" data-act="${act}" data-i="${i}" aria-label="انجام شد"><span class="bx">${state[i]?'✓':''}</span></button></div>`).join('')}
+function openWC(l,i){const x=(l==='warm'?WU:CD)[i];
+  $('#sheet-in').innerHTML=`<button class="x" data-act="close" aria-label="بستن">×</button><h2 style="font-size:26px;font-weight:900">${x.n}</h2><p class="muted" style="margin:0">${l==='warm'?'گرم کردن':'سرد کردن'} · ${x.d}</p>
+   ${x.f?`<div class="figbox" style="max-width:300px;margin:12px auto;background:var(--card)">${aniHTML(x.f,x.k,x.n)}</div>`:''}
+   <h3 style="font-size:17px">چطور انجام بدهم</h3><ol class="rules">${x.s.map(z=>`<li>${z}</li>`).join('')}</ol>
+   ${x.t?`<div class="card" style="margin-top:12px"><b>نکته‌ی مربی:</b> ${x.t}</div>`:''}
+   ${x.sec?`<button class="btn pri full" data-act="wctimer" data-l="${l}" data-i="${i}">شروع تایمر ${fa(x.sec)} ثانیه</button>`:''}${x.f?CREDIT:''}`;
+  $('#sheet').hidden=false}
+function openKegel(){
+  $('#sheet-in').innerHTML=`<button class="x" data-act="close" aria-label="بستن">×</button><h2 style="font-size:26px;font-weight:900">تمرین کگل هدایت‌شده</h2>
+   <p class="muted" style="margin:0">۱۰ تکرار · هر تکرار ۵ ثانیه سفت، ۵ ثانیه شل</p>
+   <div class="kg" id="kg"><i></i><i></i><b id="kg-t">آماده؟</b></div>
+   <p style="text-align:center;margin:0 0 12px;font-weight:700" id="kg-n">&nbsp;</p>
+   <button class="btn pri full" data-act="kg-go" id="kg-btn">شروع</button>
+   <h3 style="font-size:17px;margin-top:18px">چطور انجام بدهم</h3><ol class="rules">
+    <li><b>پیدا کردن عضله:</b> همان عضله‌ای که با آن جلوی ادرار را می‌گیری. فقط برای پیدا کردن؛ موقع ادرار تمرین نکن.</li>
+    <li>وقتی دایره کوچک می‌شود و نوشته «سفت کن» می‌آید، آن عضله را سفت کن و نگه دار.</li>
+    <li>وقتی دایره بزرگ می‌شود و «شل کن» می‌آید، کامل رها کن. شل کردن به اندازه‌ی سفت کردن مهم است.</li>
+    <li>شکم، باسن و ران‌ها شل بمانند و نفس را حبس نکن؛ عادی نفس بکش.</li>
+    <li>روزی ۳ نوبت. نشسته پشت میز، خوابیده یا ایستاده فرقی نمی‌کند.</li></ol>
+   <div class="card" style="margin-top:12px"><b>پیشرفت:</b> هفته‌ی اول اگر ۵ ثانیه سخت بود، ۳ ثانیه نگه دار. بعد از ۴ تا ۶ هفته تمرین منظم معمولاً تفاوت حس می‌شود. اگر درد داشتی، متوقف کن و با پزشک مشورت کن.</div>`;
+  $('#sheet').hidden=false}
+let kgInt=null;
+function kgStop(){clearInterval(kgInt);kgInt=null}
+function kgGo(){
+  if(kgInt){kgStop();$('#kg-btn').textContent='شروع دوباره';$('#kg-t').textContent='متوقف شد';$('#kg').classList.remove('sq');return}
+  let t0=Date.now();$('#kg-btn').textContent='توقف';
+  const step=()=>{const el=$('#kg');if(!el||$('#sheet').hidden){kgStop();return}
+    const e=(Date.now()-t0)/1000,rep=Math.floor(e/10),ph=e%10;
+    if(rep>=10){kgStop();el.classList.remove('sq');$('#kg-t').textContent='تمام شد!';$('#kg-n').textContent='آفرین، یک نوبت کامل شد.';$('#kg-btn').textContent='یک نوبت دیگر';
+      const key=dk(new Date()),h=S.habits[key]||HAB.map(()=>false);if(!h[3]){h[3]=true;S.habits[key]=h;S.habitsU=S.habitsU||{};S.habitsU[key]=Date.now();persist()}return}
+    const sq=ph<5;if(sq!==el.classList.contains('sq')){el.classList.toggle('sq',sq);try{navigator.vibrate&&navigator.vibrate(sq?120:[60,60,60])}catch(x){}}
+    $('#kg-t').innerHTML=(sq?'سفت کن':'شل کن')+'<br>'+fa(Math.ceil(5-(ph%5)));$('#kg-n').textContent='تکرار '+fa(rep+1)+' از ۱۰'};
+  step();kgInt=setInterval(step,200)}
 function chk(list,state,act){return list.map((t,i)=>`<button class="chk ${state[i]?'on':''}" data-act="${act}" data-i="${i}"><span class="bx">${state[i]?'✓':''}</span><span class="tx">${t}</span></button>`).join('')}
 function exCard(id,n){
   const ex=EX[id],sets=draft.sets[id],sg=suggest(id),all=sets.every(x=>x.d);
@@ -371,10 +479,10 @@ function renderToday(){
     const all=Object.values(draft.sets).flat(),dn=all.filter(x=>x.d).length;
     v.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><h2 style="font-size:24px;font-weight:900">تمرین ${draft.plan}</h2><span class="pill">${fa(dn)} از ${fa(all.length)} ست</span></div>
      <div class="bar"><i style="width:${Math.round(dn/all.length*100)}%"></i></div></div>
-     <h2 class="sec">۱. گرم کردن · ۵ دقیقه</h2><div class="card">${chk(WARM,draft.warm,'warm')}</div>
+     <h2 class="sec">۱. گرم کردن · ۵ دقیقه</h2><div class="card">${wcList(WU,draft.warm,'warm')}</div>
      <h2 class="sec">۲. حرکات</h2><p class="muted" style="margin-top:-6px">بعد از هر ست، عدد را وارد کن و ✓ را بزن تا تایمر استراحت شروع شود.</p>
      ${PLANS[draft.plan].map((id,i)=>exCard(id,i+1)).join('')}
-     <h2 class="sec">۳. سرد کردن · ۵ دقیقه</h2><div class="card">${chk(COOL,draft.cool,'cool')}</div>
+     <h2 class="sec">۳. سرد کردن · ۵ دقیقه</h2><div class="card">${wcList(CD,draft.cool,'cool')}</div>
      <button class="btn pri full" data-act="finish">پایان و ثبت تمرین</button>
      <p style="text-align:center"><button class="btn sm" style="border:0;color:var(--mut)" data-act="cancel">لغو این تمرین</button></p>`;
     return;
@@ -391,7 +499,7 @@ function renderToday(){
     body=`<div class="card"><b>برنامه‌ی امروز</b>${list}</div>`;
   }else{
     head=`<h2>امروز روز استراحت است</h2><p class="muted">عضله در استراحت رشد می‌کند. امروز فقط این‌ها:</p>`;
-    body=`<div class="card"><ul class="plist"><li>پیاده‌روی<span>۸۰۰۰ قدم</span></li><li>تمرین کگل<span>۳ نوبت</span></li><li>کشش سبک<span>۱۰ دقیقه</span></li></ul></div>
+    body=`<div class="card"><ul class="plist"><li>پیاده‌روی<span>۸۰۰۰ قدم</span></li><li><button class="btn sm" data-act="kegel" style="min-height:36px">تمرین کگل هدایت‌شده</button><span>۳ نوبت</span></li><li>کشش سبک<span>۱۰ دقیقه</span></li></ul></div>
      <div class="card"><b>جلسه‌ی بعد: تمرین ${plan}</b>${list}<button class="btn sm" data-act="start" data-plan="${plan}" style="margin-top:10px">امروز هم تمرین می‌کنم</button></div>`;
   }
   v.innerHTML=`<div class="hero"><div>${head}</div><div class="figbox">${fig(done.length||!isDay?'birddog':first)}</div></div><div style="height:14px"></div>${body}
@@ -402,18 +510,19 @@ const daysHTML=()=>`<style>.days{display:grid;grid-template-columns:repeat(7,min
 
 /* ---------- rest timer ---------- */
 let tEnd=0,tInt=null;
-function startRest(sec,label){
-  tEnd=Date.now()+sec*1000;$('#t-l').textContent=label;$('#timer').hidden=false;$('#timer').classList.remove('go');
+let tDone='وقت ست بعدی است!';
+function startRest(sec,label,done){
+  tDone=done||'وقت ست بعدی است!';tEnd=Date.now()+sec*1000;$('#t-l').textContent=label;$('#timer').hidden=false;$('#timer').classList.remove('go');
   clearInterval(tInt);tInt=setInterval(tick,250);tick();
 }
 function tick(){
   const r=Math.max(0,Math.ceil((tEnd-Date.now())/1000));
   $('#t-n').textContent=fa(Math.floor(r/60))+':'+(r%60).toLocaleString('fa-IR',{minimumIntegerDigits:2});
-  if(r===0){clearInterval(tInt);$('#timer').classList.add('go');$('#t-l').textContent='وقت ست بعدی است!';try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}setTimeout(()=>{if(Date.now()>=tEnd)$('#timer').hidden=true},6000)}
+  if(r===0){clearInterval(tInt);$('#timer').classList.add('go');$('#t-l').textContent=tDone;try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}setTimeout(()=>{if(Date.now()>=tEnd)$('#timer').hidden=true},6000)}
 }
 
 /* ---------- moves ---------- */
-function renderMoves(){for(const p of ['A','B'])$('#lib-'+p).innerHTML=PLANS[p].map(id=>`<button data-act="info" data-ex="${id}"><div class="figbox">${fig(id)}</div><b>${EX[id].n}</b><span>${EX[id].m}</span></button>`).join('')}
+function renderMoves(){for(const [l,L,el] of [['warm',WU,'#lib-W'],['cool',CD,'#lib-C']])$(el).innerHTML=L.filter(x=>x.f).map(x=>`<button data-act="wcinfo" data-l="${l}" data-i="${L.indexOf(x)}"><div class="figbox">${aniHTML(x.f,x.k,x.n)}</div><b>${x.n}</b><span>${x.d}</span></button>`).join('');for(const p of ['A','B'])$('#lib-'+p).innerHTML=PLANS[p].map(id=>`<button data-act="info" data-ex="${id}"><div class="figbox">${fig(id)}</div><b>${EX[id].n}</b><span>${EX[id].m}</span></button>`).join('')}
 function openInfo(id){
   const ex=EX[id];
   $('#sheet-in').innerHTML=`<button class="x" data-act="close" aria-label="بستن">×</button><h2 style="font-size:26px;font-weight:900">${ex.n}</h2><p class="muted" style="margin:0">${ex.m} · ${tgt(ex)}</p>
@@ -467,6 +576,7 @@ function renderProgress(){
    <h2 class="sec">این هفته: ${fa(wk)} از ${fa(S.cfg.days.length)} جلسه</h2>
    <div class="card"><b>رکورد وزنه‌ها</b>${rec.length?`<ul class="plist">${rec.map(([id,m])=>`<li>${EX[id].n}<span>${fa(m)} کیلو</span></li>`).join('')}</ul>`:`<p class="muted" style="margin:6px 0 0">بعد از اولین تمرین، رکوردهایت اینجا می‌آید.</p>`}</div>
    <div class="card"><b>تاریخچه‌ی تمرین‌ها</b>${ss.length?`<ul class="plist">${ss.slice(0,30).map(s=>{const a=Object.values(s.sets).flat();const vol=a.reduce((t,x)=>t+(x.w||0)*(x.r||0),0);return`<li>${new Date(s.end).toLocaleDateString('fa-IR',{weekday:'long',month:'long',day:'numeric'})} · تمرین ${s.plan}<span>${fa(a.length)} ست${vol?' · '+fa(Math.round(vol))+' کیلو':''}</span></li>`}).join('')}</ul>`:`<p class="muted" style="margin:6px 0 0">هنوز تمرینی ثبت نشده.</p>`}</div>
+   ${syncHTML()}
    <div class="card"><b>پشتیبان‌گیری از داده‌ها</b><p style="margin:4px 0 8px;font-size:15px">همه‌ی داده‌ها روی همین گوشی ذخیره می‌شوند و بدون اینترنت هم کار می‌کند. هر چند هفته یک فایل پشتیبان بگیر تا اگر گوشی عوض شد یا مرورگر پاک شد، چیزی از دست نرود.</p>
     <div class="row"><button class="btn sm" data-act="export">گرفتن فایل پشتیبان</button><label class="btn sm">بازگردانی از فایل<input type="file" id="imp" accept=".json,application/json" hidden></label></div>
     <p class="muted" id="bk-info" style="margin:6px 0 0"></p></div>
@@ -519,34 +629,46 @@ document.addEventListener('click',e=>{
     for(const [k,arr] of Object.entries(draft.sets)){const d=arr.filter(x=>x.d).map(x=>({w:x.w,r:x.r}));if(d.length){sets[k]=d;n+=d.length}}
     if(!n){toast('هنوز هیچ ستی ثبت نکرده‌ای');return}
     const s={k:'s_'+Date.now(),t:'s',date:draft.date,plan:draft.plan,start:draft.start,end:Date.now(),sets};
-    S.sessions.push(s);put(s);draft=null;saveDraft();$('#timer').hidden=true;clearInterval(tInt);render();scrollTo(0,0);toast('تمرین ثبت شد. عالی بود!');
+    S.sessions.push(s);put(s);draft=null;saveDraft();$('#timer').hidden=true;clearInterval(tInt);render();scrollTo(0,0);toast('تمرین ثبت شد. عالی بود!');autoSync();
   }
   else if(a==='cancel'){if(t.dataset.sure){draft=null;saveDraft();$('#timer').hidden=true;render()}else{t.dataset.sure=1;t.textContent='مطمئنی؟ دوباره بزن تا لغو شود'}}
   else if(a==='info')openInfo(id);
-  else if(a==='close')$('#sheet').hidden=true;
+  else if(a==='wcinfo')openWC(t.dataset.l,i);
+  else if(a==='wctimer'){const x=(t.dataset.l==='warm'?WU:CD)[i];$('#sheet').hidden=true;startRest(x.sec,x.n,'تمام! برو سراغ بعدی.')}
+  else if(a==='kegel')openKegel();
+  else if(a==='sync')sync(true);
+  else if(a==='gh-save'){const repo=$('#gh-repo').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\/$/,''),token=$('#gh-tok').value.trim();
+    if(!/^[\w.-]+\/[\w.-]+$/.test(repo)){toast('نام ریپو باید به شکل user/repo باشد');return}
+    if(token.length<20){toast('توکن را کامل بچسبان');return}
+    lsSet('gh',{repo,token,auto:true});renderProgress();sync(true)}
+  else if(a==='gh-off'){if(t.dataset.sure){lsSet('gh',null);lsSet('ghLast',null);renderProgress();toast('این دستگاه قطع شد؛ داده‌های روی گوشی سر جایشان هستند')}else{t.dataset.sure=1;t.textContent='مطمئنی؟ دوباره بزن'}}
+  else if(a==='kg-go')kgGo();
+  else if(a==='close'){$('#sheet').hidden=true;kgStop()}
   else if(a==='t-add'){tEnd=Math.max(tEnd,Date.now())+15000;$('#timer').classList.remove('go');clearInterval(tInt);tInt=setInterval(tick,250);tick()}
   else if(a==='t-skip'){clearInterval(tInt);$('#timer').hidden=true}
-  else if(a==='day'){const d=+t.dataset.d;S.cfg.days=S.cfg.days.includes(d)?S.cfg.days.filter(x=>x!==d):[...S.cfg.days,d];put(S.cfg);renderToday()}
-  else if(a==='hab'){const key=dk(new Date());const h=S.habits[key]||HAB.map(()=>false);h[i]=!h[i];S.habits[key]=h;persist();renderFood();
+  else if(a==='day'){const d=+t.dataset.d;S.cfg.days=S.cfg.days.includes(d)?S.cfg.days.filter(x=>x!==d):[...S.cfg.days,d];S.cfg.u=Date.now();put(S.cfg);renderToday()}
+  else if(a==='hab'){const key=dk(new Date());const h=S.habits[key]||HAB.map(()=>false);h[i]=!h[i];S.habits[key]=h;S.habitsU=S.habitsU||{};S.habitsU[key]=Date.now();persist();renderFood();
     clearTimeout(habTimers[key]);habTimers[key]=setTimeout(()=>put({k:'h_'+key,t:'h',date:key,items:S.habits[key]}),700)}
   else if(a==='menu'){menuOff++;renderFood()}
   else if(a==='export'){const blob=new Blob([JSON.stringify({app:'coachHome',v:1,saved:Date.now(),S,draft},null,1)],{type:'application/json'});const u=URL.createObjectURL(blob);const l=document.createElement('a');l.href=u;l.download='coach-backup-'+dk(new Date())+'.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);lsSet('lastBackup',Date.now());renderProgress();toast('فایل پشتیبان ذخیره شد')}
   else if(a==='body'){const w=num($('#in-w').value),c=num($('#in-c').value);if(!w&&!c){toast('وزن یا دور کمر را بنویس');return}
-    const key=dk(new Date()),it={k:'b_'+key,t:'b',date:key,w,c};S.body=S.body.filter(x=>x.k!==it.k);S.body.push(it);put(it);renderProgress();toast('ثبت شد')}
+    const key=dk(new Date()),it={k:'b_'+key,t:'b',date:key,w,c,u:Date.now()};S.body=S.body.filter(x=>x.k!==it.k);S.body.push(it);put(it);renderProgress();toast('ثبت شد');autoSync()}
 });
 document.addEventListener('input',e=>{
   const t=e.target;if(!t.dataset||!t.dataset.in||!draft)return;
   const v=draft.sets[t.dataset.ex][+t.dataset.i];v[t.dataset.in==='w'?'w':'r']=num(t.value);t.parentNode.classList.remove('need');saveDraft();
 });
-document.addEventListener('change',e=>{if(e.target.id!=='imp'||!e.target.files[0])return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d.app!=='coachHome'||!d.S||!Array.isArray(d.S.sessions))throw 0;
+document.addEventListener('change',e=>{if(e.target.id==='gh-auto'){const g=ghCfg();g.auto=e.target.checked;lsSet('gh',g);return}if(e.target.id!=='imp'||!e.target.files[0])return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d.app!=='coachHome'||!d.S||!Array.isArray(d.S.sessions))throw 0;
   const ks=new Set(S.sessions.map(x=>x.k));for(const x of d.S.sessions)if(!ks.has(x.k))S.sessions.push(x);
   const kb=new Set(S.body.map(x=>x.k));for(const x of d.S.body||[])if(!kb.has(x.k))S.body.push(x);
   S.habits={...(d.S.habits||{}),...S.habits};if(d.S.cfg)S.cfg=d.S.cfg;persist();render();toast('داده‌ها بازگردانی شد')}catch(err){toast('این فایل پشتیبان معتبر نیست')}};r.readAsText(e.target.files[0])});
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')$('#sheet').hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#sheet').hidden=true});
 
+let tickN=0;if(!RM)setInterval(()=>{tickN++;for(const a of document.querySelectorAll('.view:not([hidden]) .ani,#sheet:not([hidden]) .ani')){const im=a.querySelectorAll('img');if(im.length<2)continue;const k=+a.dataset.k||2;if(tickN%k)continue;let i=+(a.dataset.i||0);im[i].classList.remove('on');i=(i+1)%im.length;a.dataset.i=i;im[i].classList.add('on')}},650);
 render();requestAnimationFrame(frame);initDb();
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+setTimeout(autoSync,1200);addEventListener('online',autoSync);
 if('serviceWorker' in navigator&&location.protocol!=='file:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 }
 </script>
